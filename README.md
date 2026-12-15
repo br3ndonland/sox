@@ -22,7 +22,7 @@ Audio files are analyzed with [`analyze_audio.sh`](./sox/analyze_audio.sh), whic
 
 ### MKV files
 
-For `.mkv` inputs, the entrypoint uses `mkvmerge -J` to discover audio tracks and MediaInfo to determine their compression modes. By default, every lossless mono or stereo audio track is decoded to FLAC, analyzed, and replaced in a remuxed MKV. Lossy tracks are preserved.
+For `.mkv` inputs, the entrypoint uses `mkvmerge -J` to discover audio tracks and MediaInfo to determine their compression modes. By default, every lossless or uncompressed (PCM) mono or stereo audio track is decoded to FLAC, analyzed, and replaced in a remuxed MKV. Lossy tracks are preserved.
 
 ```sh
 docker run --rm -it -u "$(id -u):$(id -g)" -v /path/to/media:/opt/media ghcr.io/br3ndonland/sox file.mkv

@@ -297,9 +297,10 @@ process_mkv() {
 		fi
 
 		ffmpeg_map="0:a:$audio_index"
+		# MediaInfo reports no compression mode for uncompressed PCM, so treat it as lossless.
 		track_compression_mode="$(
 			jq -r --argjson index "$audio_index" \
-				'[.media.track[] | select(."@type" == "Audio")][$index].Compression_Mode // empty' \
+				'[.media.track[] | select(."@type" == "Audio")][$index] | .Compression_Mode // (select(.Format == "PCM") | "Lossless") // empty' \
 				"$mediainfo_file"
 		)"
 		audio_index=$((audio_index + 1))
